@@ -1,8 +1,9 @@
 extends Node3D
 
 var is_open = false
-var is_locked = false
 var opened_once = false
+@export var is_locked = false
+@export var lock_door_label: String = ""
 @export var required_item: String
 @export var target_door: String
 @onready var animationplayer = $Door/AnimationPlayer
@@ -10,13 +11,24 @@ var opened_once = false
 @onready var timer = $Timer
 	
 func interact(player):
-	if !is_open and !is_locked and player.item_target_use == target_door:
+	
+	#will only unlock the door the player equips the required item
+	
+	if player.item_target_use == target_door and is_locked:
+		if animationplayer.has_animation("unlock"):
+			animationplayer.play("unlock")
+		is_locked = false
+		return
+	elif player.item_target_use != target_door and is_locked:
+		interact_door.text = lock_door_label
+		timer.start(1)
+		return
+		
+	if !is_open and !is_locked:
 		open_door()
 	elif is_open and !is_locked:
 		close_door()
-	else:
-		interact_door.text = "You need " + required_item + " to open this door"
-		timer.start(1)
+		
 		
 func open_door():
 	animationplayer.play("door_open")

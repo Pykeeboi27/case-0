@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://do5ly505boei6"]
 
-[ext_resource type="Texture2D" uid="uid://vodviagco7r2" path="res://MansionThingsGodot/textures/stained_pine_diff_4k.jpg" id="1_63kkc"]
-[ext_resource type="Texture2D" uid="uid://mvmfh4xdkb1t" path="res://MansionThingsGodot/textures/stained_pine_disp_4k.png" id="2_q2bme"]
-
+[ext_resource type="Texture2D" uid="uid://vodviagco7r2" path="res://collision mansion/agatha/MansionThingsGodot/textures/stained_pine_diff_4k.jpg" id="1_63kkc"]
+[ext_resource type="Texture2D" uid="uid://mvmfh4xdkb1t" path="res://collision mansion/agatha/MansionThingsGodot/textures/stained_pine_disp_4k.png" id="2_q2bme"]
+[ext_resource type="Script" uid="uid://b58hn28tauclq" path="res://Scripts/Cabinet.gd" id="3_0ahak"]
+[ext_resource type="AudioStream" uid="uid://bln5tovx67qs7" path="res://Audio/JumpScare/child-jumpscare.mp3" id="4_0ahak"]
+[ext_resource type="AudioStream" uid="uid://j0pwkd3vwi86" path="res://Audio/JumpScare/child-jumpscare-2.mp3" id="5_6t1at"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8hpl2"]
 albedo_color = Color(0.78377444, 0.39177302, 0.24719223, 1)
@@ -323,6 +325,7 @@ material_override = SubResource("StandardMaterial3D_mr8lh")
 mesh = SubResource("4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Drawer1/Front" unique_id=235927136]
+script = ExtResource("3_0ahak")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Drawer1/Front/StaticBody3D" unique_id=1362659202]
 shape = SubResource("BoxShape3D_3srqu")
@@ -394,6 +397,7 @@ material_override = SubResource("StandardMaterial3D_mr8lh")
 mesh = SubResource("4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Drawer2/Front" unique_id=1136607328]
+script = ExtResource("3_0ahak")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Drawer2/Front/StaticBody3D" unique_id=1360913710]
 shape = SubResource("BoxShape3D_q2bme")
@@ -465,6 +469,7 @@ material_override = SubResource("StandardMaterial3D_mr8lh")
 mesh = SubResource("4")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Drawer3/Front" unique_id=1712668991]
+script = ExtResource("3_0ahak")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Drawer3/Front/StaticBody3D" unique_id=2030947803]
 shape = SubResource("BoxShape3D_mr8lh")
@@ -506,3 +511,13 @@ shape = SubResource("SphereShape3D_0iyc5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Drawer3" unique_id=1031728457]
 libraries/ = SubResource("AnimationLibrary_m7gnf")
+
+[node name="RandomJumpScare" type="Node3D" parent="." unique_id=1674271269]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="RandomJumpScare" unique_id=453802466]
+stream = ExtResource("4_0ahak")
+volume_db = 7.0
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="RandomJumpScare" unique_id=469556098]
+stream = ExtResource("5_6t1at")
+volume_db = 20.0

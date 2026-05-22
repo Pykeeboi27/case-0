@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dg0undyjxiakp"]
+
+[ext_resource type="PackedScene" uid="uid://cucasb25yghdl" path="res://jinu/church_brick_wall_high_poly_photoscan_free_dl.glb" id="1_gbj6u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0pfkj"]
+size = Vector3(523.53754, 214.16463, 33.86667)
+
+[node name="Sketchfab_Scene" unique_id=404599071 instance=ExtResource("1_gbj6u")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/899d7eb9c882430d9029f92c8d17a4ed_fbx/RootNode/Church Wall 50K/Church Wall 50K_material0_0" parent_id_path=PackedInt32Array(1315605553) index="0" unique_id=1444730394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 190.82407, 100.01016, 11.64263)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/899d7eb9c882430d9029f92c8d17a4ed_fbx/RootNode/Church Wall 50K/Church Wall 50K_material0_0/StaticBody3D" index="0" unique_id=251863125]
+shape = SubResource("BoxShape3D_0pfkj")

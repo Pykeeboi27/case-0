@@ -16,6 +16,9 @@ func interact(player):
 		
 func open_drawer():
 	animationplayer.play("drawer_open")
+	
+	#35% chance to jump scare player when opening
+	
 	if opened_once == false:
 		var jump_scare_chance = randi_range(0, 100)
 		if jump_scare_chance < 36:

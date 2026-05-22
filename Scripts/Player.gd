@@ -51,6 +51,7 @@ var cameraDefaultPosition: Vector3
 @onready var deathScreen = $DeathScreen
 @onready var hitPlayer = $HitPlayer
 @onready var deathSoundPlayer = $DeathSoundPlayer
+@onready var animationplayer = $AnimationPlayer
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -226,6 +227,8 @@ func _on_slot_selected(index):
 		item_target_use = item.target_use
 		current_item.is_equipped = true
 		itemhand.add_child(current_item)
+	else:
+		item_target_use = ""
 
 func take_damage(amount: float) -> void:
 	if dead:

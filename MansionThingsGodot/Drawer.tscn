@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b77wpa7n66d1"]
 
-[ext_resource type="Texture2D" uid="uid://vodviagco7r2" path="res://MansionThingsGodot/textures/stained_pine_diff_4k.jpg" id="1_wqdca"]
+[ext_resource type="Texture2D" uid="uid://vodviagco7r2" path="res://collision mansion/agatha/MansionThingsGodot/textures/stained_pine_diff_4k.jpg" id="1_wqdca"]
 [ext_resource type="Script" uid="uid://l6pju8hituq4" path="res://MansionThingsGodot/drawer.gd" id="2_qhx8t"]
 [ext_resource type="AudioStream" uid="uid://bln5tovx67qs7" path="res://Audio/JumpScare/child-jumpscare.mp3" id="3_b8e5u"]
 [ext_resource type="AudioStream" uid="uid://j0pwkd3vwi86" path="res://Audio/JumpScare/child-jumpscare-2.mp3" id="4_l3rl1"]
@@ -216,3 +216,6 @@ volume_db = 7.0
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="RandomJumpScare" unique_id=453975989]
 stream = ExtResource("4_l3rl1")
 volume_db = 20.0
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1055201235 groups=["itemspawner"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.069933474, 0)

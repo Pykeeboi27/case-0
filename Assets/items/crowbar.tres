@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dvvph0qhxpbjb"]
+
+[ext_resource type="Texture2D" uid="uid://weulacpp8svd" path="res://Assets/items/crowbar/crowbar.jpg" id="1_2fdwp"]
+[ext_resource type="PackedScene" uid="uid://cugjhnjwmqvqf" path="res://Assets/items/crowbar/crowbar.tscn" id="2_2fdwp"]
+[ext_resource type="Script" uid="uid://bgnp710gtyq3r" path="res://ItemData.gd" id="3_62h5i"]
+
+[resource]
+script = ExtResource("3_62h5i")
+item_name = "crowbar"
+icon = ExtResource("1_2fdwp")
+mesh_scene = ExtResource("2_2fdwp")
+item_type = "equipment"
+target_use = "barricade"
+metadata/_custom_type_script = "uid://bgnp710gtyq3r"

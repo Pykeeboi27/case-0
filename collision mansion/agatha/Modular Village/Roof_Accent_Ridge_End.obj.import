@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://7wbhc0vi3j8c"
+path="res://.godot/imported/Roof_Accent_Ridge_End.obj-946dd2b25aae0390613c13a0517beadb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Roof_Accent_Ridge_End.obj-946dd2b25aae0390613c13a0517beadb.mesh"]
+
+source_file="res://collision mansion/agatha/Modular Village/Roof_Accent_Ridge_End.obj"
+dest_files=["res://.godot/imported/Roof_Accent_Ridge_End.obj-946dd2b25aae0390613c13a0517beadb.mesh", "res://.godot/imported/Roof_Accent_Ridge_End.obj-946dd2b25aae0390613c13a0517beadb.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

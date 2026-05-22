@@ -23,6 +23,10 @@ Inventory="*res://Inventory.gd"
 
 window/size/mode=3
 
+[global_group]
+
+itemspawner=""
+
 [gui]
 
 common/drop_mouse_on_gui_input_disabled=true

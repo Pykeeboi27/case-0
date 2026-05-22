@@ -8,8 +8,8 @@
 [ext_resource type="AudioStream" uid="uid://dotlr6dxygjm6" path="res://Audio/Player/monster-sound-effect (1).mp3" id="4_yoq75"]
 [ext_resource type="AudioStream" uid="uid://dv4ofxpcwvxx3" path="res://Audio/Player/kids-screaming-lowered.mp3" id="5_bhhdu"]
 [ext_resource type="AudioStream" uid="uid://c3qwifl32ibsr" path="res://Audio/Player/WindCreaking.mp3" id="5_ksbbd"]
-[ext_resource type="AudioStream" path="res://Audio/Player/slashed.mp3" id="6_hit"]
-[ext_resource type="AudioStream" path="res://Audio/Player/death-sound.mp3" id="7_death"]
+[ext_resource type="AudioStream" uid="uid://c12n8hlp3q3hj" path="res://Audio/Player/slashed.mp3" id="6_hit"]
+[ext_resource type="AudioStream" uid="uid://3ohwxliglqd5" path="res://Audio/Player/death-sound.mp3" id="7_death"]
 [ext_resource type="PackedScene" path="res://Scenes/DeathScreen.tscn" id="8_ds"]
 
 [sub_resource type="CapsuleShape3D" id="1"]
@@ -21,6 +21,43 @@ bg_color = Color(0.08, 0.08, 0.08, 0.7)
 [sub_resource type="StyleBoxFlat" id="hb_fill"]
 bg_color = Color(0.75, 0.1, 0.1, 1)
 
+[sub_resource type="Animation" id="Animation_ksbbd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/ItemHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.348, -0.175, -0.436)]
+}
+
+[sub_resource type="Animation" id="Animation_glx4g"]
+resource_name = "reach_out"
+length = 2.0666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/ItemHand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.76666665, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.348, -0.175, -0.436), Vector3(0.348, -0.17500001, -0.6749257), Vector3(0.348, 0.004173219, -0.87201715)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_miouo"]
+_data = {
+&"RESET": SubResource("Animation_ksbbd"),
+&"reach_out": SubResource("Animation_glx4g")
+}
+
 [node name="Player" type="CharacterBody3D" unique_id=2134098255 groups=["player"]]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 script = ExtResource("2")
@@ -31,12 +68,12 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.9999899, -0.0044506635, 0, 0.0044
 shape = SubResource("1")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2112133379]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+transform = Transform3D(3.333333, 0, 0, 0, 3.333333, 0, 0, 0, 0.2841389, 0, 2.2499995, 0)
 current = true
 fov = 60.0
 
 [node name="Interaction" type="RayCast3D" parent="Camera3D" unique_id=1565863452]
-transform = Transform3D(1.00516, 0, 0, 0, 1.00516, 0, 0, 0, 0.4111586, 0, 0, 0)
+transform = Transform3D(1.00516, 0, 0, 0, 1.00516, 0, 0, 0, 0.2341113, 0, 0, 0)
 target_position = Vector3(0, 0, -5)
 collide_with_areas = true
 
@@ -76,25 +113,24 @@ offset_bottom = 20.0
 layout_mode = 2
 text = "Press \"E\" To Interact"
 
-[node name="HealthBar" type="ProgressBar" parent="CanvasLayer"]
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1705960123]
 offset_left = 24.0
 offset_top = 24.0
 offset_right = 274.0
 offset_bottom = 50.0
 theme_override_styles/background = SubResource("hb_bg")
 theme_override_styles/fill = SubResource("hb_fill")
-max_value = 100.0
 value = 100.0
 show_percentage = false
 
-[node name="DamageFlash" type="ColorRect" parent="CanvasLayer"]
+[node name="DamageFlash" type="ColorRect" parent="CanvasLayer" unique_id=290980783]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.6, 0, 0, 0)
 
-[node name="DeathScreen" parent="." instance=ExtResource("8_ds")]
+[node name="DeathScreen" parent="." unique_id=259661712 instance=ExtResource("8_ds")]
 visible = false
 
 [node name="FootstepAudioPlayer" type="AudioStreamPlayer3D" parent="." unique_id=2082461989]
@@ -106,8 +142,11 @@ volume_db = 20.0
 
 [node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=1102980453]
 
-[node name="HitPlayer" type="AudioStreamPlayer" parent="."]
+[node name="HitPlayer" type="AudioStreamPlayer" parent="." unique_id=1431612948]
 stream = ExtResource("6_hit")
 
-[node name="DeathSoundPlayer" type="AudioStreamPlayer" parent="."]
+[node name="DeathSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=2030791384]
 stream = ExtResource("7_death")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1665588292]
+libraries/ = SubResource("AnimationLibrary_miouo")

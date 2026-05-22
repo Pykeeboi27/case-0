@@ -19,8 +19,8 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	$Battery.value = Inventory.current_battery
-	if flashlight_on and $Battery.value > 0:
-		Inventory.current_battery -= 1
+	if flashlight_on and Inventory.current_battery > 0:
+		Inventory.current_battery -= 0.01
 	else:
 		flashlight_on = false
 		$SpotLight3D.light_energy = 0

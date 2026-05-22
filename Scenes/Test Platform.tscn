@@ -6,17 +6,21 @@
 [ext_resource type="PackedScene" uid="uid://c6ybehnpemawc" path="res://Scenes/ItemPickup.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://8cpov72vuh2h" path="res://Scenes/Slot.tscn" id="5"]
 [ext_resource type="Script" uid="uid://cll2otth65qpg" path="res://Scenes/Hotbar.gd" id="6"]
+[ext_resource type="Resource" uid="uid://dvvph0qhxpbjb" path="res://Assets/items/crowbar.tres" id="7_lfcy3"]
 [ext_resource type="PackedScene" uid="uid://dcehrqkc7trce" path="res://Scenes/lowpolymansion/mansion.tscn" id="8_j0geh"]
 [ext_resource type="PackedScene" uid="uid://bf60hiaalidv7" path="res://MansionThingsGodot/Door.tscn" id="9_sbe5v"]
-[ext_resource type="Resource" uid="uid://d2bvnssv47j0l" path="res://Assets/items/flashlight.tres" id="10_2pgpu"]
 [ext_resource type="PackedScene" uid="uid://c6fty8n6j4cpv" path="res://Scenes/vii.tscn" id="10_wbnqu"]
+[ext_resource type="Resource" uid="uid://wjp4bdywodv4" path="res://Assets/items/wand.tres" id="11_wand"]
 [ext_resource type="PackedScene" uid="uid://b87dqd42bcv3g" path="res://MansionThingsGodot/MansionDoor.tscn" id="11_wbnqu"]
-[ext_resource type="PackedScene" uid="uid://b77wpa7n66d1" path="res://MansionThingsGodot/Drawer.tscn" id="12_baf72"]
-[ext_resource type="Resource" path="res://Assets/items/wand.tres" id="11_wand"]
+[ext_resource type="Resource" uid="uid://bm8bm72d2tvrg" path="res://Assets/items/key.tres" id="14_qsps1"]
+[ext_resource type="PackedScene" uid="uid://dxme0u61p5e3m" path="res://jinu/environment.tscn" id="15_emlvr"]
+[ext_resource type="PackedScene" uid="uid://buhiud7wypw70" path="res://collision mansion/agatha/main.tscn" id="16_7ewum"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sag1g"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_top_color = Color(0.113756515, 0.01855595, 0.003544195, 1)
+sky_horizon_color = Color(0.049287893, 0.051211074, 0.055057503, 1)
+ground_bottom_color = Color(0.018470235, 0.013425014, 0.008833884, 1)
+ground_horizon_color = Color(0.14131877, 0.1468102, 0.15504766, 1)
 
 [sub_resource type="Sky" id="Sky_j0geh"]
 sky_material = SubResource("ProceduralSkyMaterial_sag1g")
@@ -49,6 +53,7 @@ environment = SubResource("Environment_sbe5v")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1756180024]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
 shadow_enabled = true
 
 [node name="Environment" type="CSGCombiner3D" parent="." unique_id=1523694872]
@@ -163,7 +168,7 @@ transform = Transform3D(3.8, 0, 0, 0, 0.675825, 0, 0, 0, 3.8, 0, 0.871615, 0)
 material = SubResource("3")
 
 [node name="Player" parent="." unique_id=1948949356 instance=ExtResource("1")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 2, -52.311607)
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 73.62945, 1.45841, -0.82184386)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2121256610]
 script = ExtResource("3")
@@ -226,36 +231,18 @@ layout_mode = 2
 [node name="Slot4" parent="CanvasLayer/Control/Hotbar" unique_id=102324360 instance=ExtResource("5")]
 layout_mode = 2
 
-[node name="ItemPickup2" parent="." unique_id=668058311 instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.11299, 0.67555094, 2.09559)
-item_data = ExtResource("10_2pgpu")
-
-[node name="ItemPickup3" parent="." unique_id=118496988 instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14663, 0.67555094, 0.629415)
-item_data = ExtResource("10_2pgpu")
-
-[node name="ItemPickup4" parent="." unique_id=1863885228 instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.17746, 0.67555094, 0.629415)
-item_data = ExtResource("10_2pgpu")
-
-[node name="ItemPickupWand" parent="." instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.67555094, 2.0)
-item_data = ExtResource("11_wand")
-
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1074520407]
 navigation_mesh = SubResource("NavigationMesh_baf72")
 
 [node name="Mansion" parent="NavigationRegion3D" unique_id=1208093814 instance=ExtResource("8_j0geh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0829825, 0.4352703, -53.98785)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.106307, 0.4352703, -53.990982)
 
 [node name="StaticBody3D" parent="." unique_id=1011986274 instance=ExtResource("9_sbe5v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -7)
+is_locked = true
+lock_door_label = "It would not budge, you might need something"
 required_item = "Red Key"
 target_door = "red_door"
-
-[node name="ItemPickup" parent="." unique_id=1109693498 instance=ExtResource("4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3615739, 0.9933393, -8.142903)
-item_data = ExtResource("10_2pgpu")
 
 [node name="StaticBody3D2" parent="." unique_id=2007511400 instance=ExtResource("9_sbe5v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.009963, 0.8986325, -7.541258)
@@ -272,20 +259,22 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -0.5553856,
 required_item = "none"
 target_door = "none"
 
-[node name="Drawer" parent="." unique_id=912165849 instance=ExtResource("12_baf72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5175519, 1.2374057, -9.603142)
+[node name="environment" parent="." unique_id=1397791547 instance=ExtResource("15_emlvr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79.53391, 4.7683716e-07, 0.047309875)
 
-[node name="Drawer2" parent="." unique_id=546860882 instance=ExtResource("12_baf72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.742167, 1.2374057, -9.603142)
+[node name="Main" parent="." unique_id=1460721975 instance=ExtResource("16_7ewum")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 58.7, 0.68, 0.004)
 
-[node name="Drawer3" parent="." unique_id=626683855 instance=ExtResource("12_baf72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8392353, 1.2374057, -9.615432)
+[node name="AllItems" type="Node3D" parent="." unique_id=1749490158]
 
-[node name="Drawer4" parent="." unique_id=1255300063 instance=ExtResource("12_baf72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5274665, 1.2374057, -9.615432)
+[node name="ItemPickup" parent="AllItems" unique_id=1715523629 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3495712, 0.5, -1.8062581)
+item_data = ExtResource("11_wand")
 
-[node name="Drawer5" parent="." unique_id=471941863 instance=ExtResource("12_baf72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1342735, 1.2374057, -9.615432)
+[node name="ItemPickup2" parent="AllItems" unique_id=1781682665 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8456044, 0.50000024, -0.40731835)
+item_data = ExtResource("14_qsps1")
 
-[node name="Drawer6" parent="." unique_id=1372434543 instance=ExtResource("12_baf72")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1342735, 1.2374057, -8.304327)
+[node name="ItemPickup3" parent="AllItems" unique_id=1833308672 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0953283, 0.49999976, -3.070057)
+item_data = ExtResource("7_lfcy3")

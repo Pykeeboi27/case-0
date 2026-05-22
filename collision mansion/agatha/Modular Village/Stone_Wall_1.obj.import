@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://g3vpr451f1vo"
+path="res://.godot/imported/Stone_Wall_1.obj-c6a99ace38ed8081fd00c989264e835f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Stone_Wall_1.obj-c6a99ace38ed8081fd00c989264e835f.mesh"]
+
+source_file="res://collision mansion/agatha/Modular Village/Stone_Wall_1.obj"
+dest_files=["res://.godot/imported/Stone_Wall_1.obj-c6a99ace38ed8081fd00c989264e835f.mesh", "res://.godot/imported/Stone_Wall_1.obj-c6a99ace38ed8081fd00c989264e835f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

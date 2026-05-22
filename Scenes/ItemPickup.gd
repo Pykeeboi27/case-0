@@ -7,12 +7,12 @@ func interact(player):
 		queue_free()
 
 func _ready():
+	var item_spawners = get_tree().get_nodes_in_group("itemspawner")
 	if item_data and item_data.mesh_scene:
 		var mesh = item_data.mesh_scene.instantiate()
-		var mesh_node = mesh.find_children("*","MeshInstance3D")[0]
-		if mesh_node and mesh_node is MeshInstance3D:
-			var mesh_resource = mesh_node.mesh
-			var collision_shape = mesh_resource.create_convex_shape()
-			$CollisionShape3D.shape = collision_shape
-			$CollisionShape3D.scale = mesh_node.scale
+		
+		var pick_location = item_spawners.pick_random()
+		var item_location = pick_location.global_transform
+		global_transform = item_location
+		pick_location.queue_free()
 		add_child(mesh)

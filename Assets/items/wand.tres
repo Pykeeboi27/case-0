@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" format=3]
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://wjp4bdywodv4"]
 
 [ext_resource type="PackedScene" path="res://Scenes/Wand.tscn" id="1_wand"]
-[ext_resource type="Script" path="res://ItemData.gd" id="2_itemdata"]
+[ext_resource type="Script" uid="uid://bgnp710gtyq3r" path="res://ItemData.gd" id="2_itemdata"]
 
 [resource]
 script = ExtResource("2_itemdata")
