@@ -1,0 +1,80 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/NormalEndingScene.gd" id="1_ending"]
+
+; ─── Root ────────────────────────────────────────────────────────────────────
+[node name="NormalEndingScene" type="Node"]
+script = ExtResource("1_ending")
+
+; ─── Audio ───────────────────────────────────────────────────────────────────
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+
+; ─── UI Layer ─────────────────────────────────────────────────────────────────
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+; Full-screen black background
+[node name="Background" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+; Dialogue text — spans 90% of screen width, lower-center area
+[node name="DialogueText" type="RichTextLabel" parent="CanvasLayer"]
+anchor_left = 0.05
+anchor_top = 0.5
+anchor_right = 0.95
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 3
+theme_override_font_sizes/normal_font_size = 22
+theme_override_font_sizes/bold_font_size = 22
+theme_override_font_sizes/italics_font_size = 22
+
+; Small hint text — bottom-right corner
+[node name="SkipHint" type="Label" parent="CanvasLayer"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -44.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Hold ESC to skip"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.45, 0.45, 0.45, 1)
+
+; "CASE NO. 0 — END" title card — centered, hidden until the end sequence
+; Appears on the plain black Background after FadeOverlay is hidden
+[node name="TitleCard" type="Label" parent="CanvasLayer"]
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "CASE NO. 0 — END"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 52
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+visible = false
+
+; Full-screen black overlay for fading — drawn on top of dialogue and title card
+; Note: TitleCard is revealed by hiding this node (not by changing z-order)
+[node name="FadeOverlay" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

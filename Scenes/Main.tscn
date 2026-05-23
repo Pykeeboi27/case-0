@@ -1,0 +1,199 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/TitleScreen.gd" id="1_title"]
+
+; ─── Button StyleBoxes ────────────────────────────────────────────────────────
+; Minimal dark style: transparent fill, single red bottom border only
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 1
+border_color = Color(0.45, 0.04, 0.04, 0.9)
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.1, 0.01, 0.01, 0.55)
+border_width_bottom = 1
+border_color = Color(0.82, 0.08, 0.08, 1)
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.18, 0.02, 0.02, 0.7)
+border_width_bottom = 1
+border_color = Color(0.95, 0.12, 0.12, 1)
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+; ─── Root ─────────────────────────────────────────────────────────────────────
+[node name="TitleScreen" type="CanvasLayer"]
+layer = 128
+script = ExtResource("1_title")
+
+; Near-black background with a faint purple undertone
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.012, 0.008, 0.018, 1)
+
+; ─── Title block — top third of screen ───────────────────────────────────────
+[node name="TitleArea" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_top = 72.0
+offset_bottom = 330.0
+
+; Small case-file label above the main title
+[node name="CaseFile" type="Label" parent="TitleArea"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_bottom = 28.0
+horizontal_alignment = 1
+text = "—  DETECTIVE CASE FILE  —"
+theme_override_colors/font_color = Color(0.3, 0.05, 0.05, 1)
+theme_override_font_sizes/font_size = 13
+
+; Main title — large, blood red, slightly spaced letters
+[node name="Title" type="Label" parent="TitleArea"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_top = 36.0
+offset_bottom = 178.0
+horizontal_alignment = 1
+text = "CASE  NO. 0"
+theme_override_colors/font_color = Color(0.72, 0.04, 0.04, 1)
+theme_override_font_sizes/font_size = 108
+
+; Thin red divider line under the title
+[node name="RedLine" type="ColorRect" parent="TitleArea"]
+layout_mode = 1
+anchor_left = 0.22
+anchor_top = 0.0
+anchor_right = 0.78
+anchor_bottom = 0.0
+offset_top = 186.0
+offset_bottom = 188.0
+color = Color(0.38, 0.03, 0.03, 1)
+
+; Case description — small, dark red, below the line
+[node name="CaseDesc" type="Label" parent="TitleArea"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_top = 198.0
+offset_bottom = 226.0
+horizontal_alignment = 1
+text = "THE CASE OF 12 MISSING CHILDREN"
+theme_override_colors/font_color = Color(0.38, 0.07, 0.07, 1)
+theme_override_font_sizes/font_size = 15
+
+; ─── Cycling quote — mid screen ───────────────────────────────────────────────
+; Script fades this label in/out and cycles through creepy phrases
+[node name="CyclingQuote" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.5
+anchor_right = 0.9
+anchor_bottom = 0.5
+offset_top = -18.0
+offset_bottom = 18.0
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 15
+
+; ─── Buttons — lower area ─────────────────────────────────────────────────────
+[node name="ButtonCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.68
+anchor_right = 1.0
+anchor_bottom = 0.88
+
+[node name="ButtonBox" type="VBoxContainer" parent="ButtonCenter"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="StartButton" type="Button" parent="ButtonCenter/ButtonBox"]
+custom_minimum_size = Vector2(290, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "[ BEGIN INVESTIGATION ]"
+theme_override_colors/font_color = Color(0.82, 0.82, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1.0, 0.82, 0.82, 1)
+theme_override_colors/font_pressed_color = Color(1.0, 0.55, 0.55, 1)
+theme_override_colors/font_focus_color = Color(0.82, 0.82, 0.82, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_normal")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_normal")
+
+[node name="QuitButton" type="Button" parent="ButtonCenter/ButtonBox"]
+custom_minimum_size = Vector2(290, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "[ QUIT ]"
+theme_override_colors/font_color = Color(0.42, 0.42, 0.42, 1)
+theme_override_colors/font_hover_color = Color(0.75, 0.28, 0.28, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.18, 0.18, 1)
+theme_override_colors/font_focus_color = Color(0.42, 0.42, 0.42, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_normal")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_normal")
+
+; ─── Bottom flavour text ──────────────────────────────────────────────────────
+[node name="CornerText" type="Label" parent="."]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -30.0
+offset_bottom = -8.0
+horizontal_alignment = 1
+text = "1956  ·  SOMEWHERE IN THE FOREST  ·  DETECTIVE ADRIAN HOLT"
+theme_override_colors/font_color = Color(0.16, 0.05, 0.05, 1)
+theme_override_font_sizes/font_size = 11
+
+; ─── Background music ────────────────────────────────────────────────────────
+; Stream and loop are set in TitleScreen.gd _ready() — looping cannot be
+; configured on an .mp3 ext_resource directly in the scene file.
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+
+; ─── Fade overlay ─────────────────────────────────────────────────────────────
+; Starts fully opaque; fades to transparent on scene load.
+; Also used to fade out before scene transitions.
+[node name="FadeOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

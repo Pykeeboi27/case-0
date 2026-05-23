@@ -1,3 +1,4 @@
+NavigationRegion3D
 StaticBody3D
 AnimationPlayer
 Marker3D
@@ -11,4 +12,3 @@ CollisionShape3D
 MeshInstance3D
 AudioStreamPlayer
 AudioStreamPlayer3D
-NavigationRegion3D

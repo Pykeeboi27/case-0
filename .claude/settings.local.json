@@ -11,7 +11,13 @@
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\" -Recurse -Name)",
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\" -Recurse -File)",
       "Bash(Select-Object FullName)",
-      "PowerShell(head *)"
+      "PowerShell(head *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\")",
+      "Bash(Select-Object Name, Mode)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\" -Recurse -Filter \"*.gd\")",
+      "Bash(Select-Object -First 20)",
+      "Bash(xargs grep -l \"ColorRect\\\\|RichTextLabel\\\\|Tween\\\\|fade\\\\|transition\\\\|fade_in\\\\|fade_out\")",
+      "Bash(dir C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\\\\Scenes *)"
     ]
   }
 }

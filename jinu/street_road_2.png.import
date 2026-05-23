@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cybh2ygpqxjte"
+uid="uid://dlpscy3wo8icq"
 path.s3tc="res://.godot/imported/street_road_2.png-959114a12245ed3ff96ac17bb0c47291.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "5bf48232c8f1be2565f57c7e5d712b43"
 }
 
 [deps]
@@ -30,7 +27,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://street_road_2.png"
+roughness/src_normal="res://jinu/street_road_2.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

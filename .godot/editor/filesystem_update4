@@ -1,22 +1,7 @@
-res://collision mansion/agatha/main.tscn
-res://MansionThingsGodot/Cabinet.tscn
-res://Scripts/Cabinet.gd
-res://collision mansion/agatha/MansionThingsGodot/dinnertable.tscn
-res://jinu/wallb.tscn
-res://Scenes/Test Platform.tscn
-res://Scenes/ItemPickup.gd
-res://Scenes/ItemPickups.tscn
-res://Scenes/Wand.tscn
-res://MansionThingsGodot/Drawer.tscn
-res://MansionThingsGodot/BasementDoor.tscn
-res://MansionThingsGodot/basement_door.gd
-res://Assets/items/crowbar.tres
+res://Scripts/IntroScene.gd
+res://Scripts/NormalEndingScene.gd
+res://Scenes/vii.gd
 res://Scripts/Player.gd
-res://Scenes/Player.tscn
-res://Assets/items/crowbar/crowbar.tscn
-res://Scripts/crowbar.gd
-res://Assets/items/key.tres
-res://Assets/items/key/key.tscn
-res://Assets/items/key/key.gd
-res://Scripts/Flashlight.gd
-res://Scenes/Flashlight.tscn
+res://Scenes/vii.tscn
+res://Scripts/TitleScreen.gd
+res://Scripts/PauseMenu.gd

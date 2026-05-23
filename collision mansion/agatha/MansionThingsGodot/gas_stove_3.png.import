@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ieenfed4qcl6"
+uid="uid://nf73uiaff32q"
 path.s3tc="res://.godot/imported/gas_stove_3.png-14ec39b1f900ad6fb65388326bf3ffb2.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "11c406df4ec511eb17e643c3792e3b4b"
 }
 
 [deps]

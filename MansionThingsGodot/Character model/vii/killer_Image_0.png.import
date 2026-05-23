@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp3vsjhm56y42"
+uid="uid://cfn2rkyvmoqjc"
 path.s3tc="res://.godot/imported/killer_Image_0.png-ca21e44a73e6415a932c0a1d0dc1bf59.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "86c4f20a176ab5c6c11d1f40de9339de"
 }
 
 [deps]

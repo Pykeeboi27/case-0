@@ -7,4 +7,4 @@ func _ready() -> void:
 
 func _on_restart_pressed() -> void:
 	get_tree().reload_current_scene()
-	Inventory.current_battery = 1000
+	Inventory.current_battery = Inventory.max_battery

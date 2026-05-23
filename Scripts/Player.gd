@@ -27,6 +27,8 @@ var heartbeatRadius : float = 7.5 # enemy radius
 @export var ambience_sounds: Array[AudioStream] = []
 var ambienceTimer: float = 0.0
 var ambienceInterval: float = 0.0
+var _pause_menu_scene = preload("res://Scenes/PauseMenu.tscn")
+var _pause_menu: CanvasLayer
 
 # --- HEAD BOB ---
 @export var bobFrequency: float = 20.0
@@ -63,12 +65,22 @@ func _ready():
 	Inventory.connect("slot_selected", Callable(self, "_on_slot_selected"))
 	_randomize_ambience_timer()
 
+	# Snap to the floor while descending stairs so the player doesn't briefly go airborne
+	# between steps (which caused the "bouncing" when going down)
+	floor_snap_length = 0.4
+
 	current_health = max_health
 	healthBar.max_value = max_health
 	healthBar.value = current_health
 	deathScreen.visible = false
 
+	_pause_menu = _pause_menu_scene.instantiate()
+	add_child(_pause_menu)
+
 func _input(event):
+	if event is InputEventKey and event.is_action_pressed("ui_cancel") and not dead:
+		_pause_menu.show_menu()
+		return
 	if dead:
 		return
 	#mouse movement
@@ -152,6 +164,9 @@ func _physics_process(delta):
 	#move the player
 	move_and_slide()
 
+	# After sliding, check if a stair riser was hit and boost upward for next frame
+	_handle_step_up()
+
 	#jump
 	if Input.is_action_pressed("jump") and is_on_floor():
 		velocity.y = jumpForce
@@ -194,6 +209,22 @@ func _physics_process(delta):
 			if Input.is_action_just_pressed("interact"):
 				target.interact(self)
 			
+func _handle_step_up() -> void:
+	# Only relevant when grounded and moving horizontally
+	if not is_on_floor():
+		return
+	if Vector3(velocity.x, 0.0, velocity.z).length_squared() < 0.2:
+		return
+	# move_and_slide populates slide collisions — check if any hit a near-vertical
+	# surface (abs(normal.y) < 0.3 means the surface is closer to a wall than a slope).
+	# That is a stair riser. Apply an upward boost that carries into the next frame,
+	# lifting the capsule above the riser without any position teleport.
+	for i in get_slide_collision_count():
+		if abs(get_slide_collision(i).get_normal().y) < 0.3:
+			velocity.y = maxf(velocity.y, moveSpeed * 0.7)
+			return
+
+
 func window_activity():
 	if Input.is_action_just_pressed("ui_cancel"):
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:

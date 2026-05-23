@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://basxr1uur1q5x"
+uid="uid://2jq1phnjdqqn"
 path.s3tc="res://.godot/imported/wooden_tablechair__low-poly__game-ready_4.png-696746f24ea40d74632eeabad41c5c68.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "b962cbcf0fea9dc35dd9239764a11f71"
 }
 
 [deps]
@@ -29,8 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=8
-roughness/src_normal="res://MansionThingsGodot/wooden_tablechair__low-poly__game-ready_5.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

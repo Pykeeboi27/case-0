@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx6w43prxi3xh"
+uid="uid://h5a75t0xkqph"
 path.s3tc="res://.godot/imported/retro_television_0.png-c662aa19fd8a1932c8f414a303f57cd8.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "04165108373d1e94c629832ed00bbb26"
 }
 
 [deps]
