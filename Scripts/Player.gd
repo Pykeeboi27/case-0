@@ -44,7 +44,7 @@ var cameraDefaultPosition: Vector3
 @onready var interaction = get_node("Camera3D/Interaction")
 @onready var hand = get_node("Camera3D/Hand")
 @onready var labeltext = $CanvasLayer/InteractContainer/InteractLabel
-@onready var itemhand = get_node("Camera3D/ItemHand")
+@onready var itemhand = get_node("Camera3D/Hands/ItemHand")
 @onready var footstepPlayer = get_node("FootstepAudioPlayer") # footstep
 @onready var heartbeatPlayer = $HeartbeatPlayer # near enemy
 @onready var ambiencePlayer = $AmbiencePlayer # ambience
@@ -95,6 +95,8 @@ func _input(event):
 		Inventory.select_slot(2)
 	elif event.is_action_pressed("slot_4"):
 		Inventory.select_slot(3)
+	elif event.is_action_pressed("slot_5"):
+		Inventory.select_slot(4)
 	
 
 func _process(delta):

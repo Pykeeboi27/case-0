@@ -3,7 +3,7 @@ extends Node
 signal inventory_changed
 signal slot_selected
 
-@export var HOTBAR_SIZE: int = 4
+@export var HOTBAR_SIZE: int = 5
 @export var default_items: Array[Resource] = []
 
 var hotbar: Array = []
@@ -36,3 +36,7 @@ func add_item(item):
 func select_slot(index):
 	selected_slot = clamp(index, 0, HOTBAR_SIZE - 1)
 	emit_signal("slot_selected", selected_slot)
+
+func _inventory_restart():
+	for i in range(1,HOTBAR_SIZE):
+		hotbar[i] = null

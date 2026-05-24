@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://brppm4n46bitn"]
 
 [ext_resource type="Script" uid="uid://jmmhwiyprtwb" path="res://MansionThingsGodot/basement_door.gd" id="1_65yfs"]
-[ext_resource type="Texture2D" uid="uid://bcmyy7w8a65gc" path="res://collision mansion/agatha/MansionThingsGodot/textures/rough_pine_door_diff_4k.jpg" id="2_65yfs"]
-[ext_resource type="Texture2D" uid="uid://tkex35h8o76h" path="res://collision mansion/agatha/MansionThingsGodot/textures/rough_pine_door_disp_4k.png" id="3_edmt2"]
+[ext_resource type="Texture2D" uid="uid://bcmyy7w8a65gc" path="res://MansionThingsGodot/textures/rough_pine_door_diff_4k.jpg" id="2_65yfs"]
+[ext_resource type="Texture2D" uid="uid://tkex35h8o76h" path="res://MansionThingsGodot/textures/rough_pine_door_disp_4k.png" id="3_edmt2"]
 [ext_resource type="PackedScene" uid="uid://bvc0vm8lhfn10" path="res://MansionThingsGodot/Shelf.tscn" id="4_65yfs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ktatf"]
@@ -308,12 +308,8 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=388210541]
 layout_mode = 2
 
-[node name="Timer" type="Timer" parent="." unique_id=1858999299]
-
 [node name="Shelf" parent="." unique_id=513662214 instance=ExtResource("4_65yfs")]
 transform = Transform3D(2.0673707, 1.746274e-08, 0.43203562, 0.7055222, -1.0523871e-07, -1.2659812, 1.9073209e-08, 1.9999952, -7.038754e-08, -0.005029268, 0.88578963, -0.20812176)
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=1083721476]
 transform = Transform3D(0.99999964, 0, 0, 0, 1, 0, 0, 0, 0.99999964, -0.9810725, 0.3181467, -1.1168933)
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

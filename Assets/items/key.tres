@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bm8bm72d2tvrg"]
 
+[ext_resource type="Texture2D" uid="uid://bd2mmufydfuhf" path="res://Assets/items/key/key.png" id="1_akvoh"]
 [ext_resource type="PackedScene" uid="uid://bkggurys1nana" path="res://Assets/items/key/key.tscn" id="1_bxmuu"]
 [ext_resource type="Script" uid="uid://bgnp710gtyq3r" path="res://ItemData.gd" id="2_akvoh"]
 
 [resource]
 script = ExtResource("2_akvoh")
 item_name = "key"
+icon = ExtResource("1_akvoh")
 mesh_scene = ExtResource("1_bxmuu")
 item_type = "key"
 target_use = "padlock"

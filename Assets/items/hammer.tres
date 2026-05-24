@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bryarmyx74312"]
+
+[ext_resource type="PackedScene" uid="uid://bepmmhhwy1fd" path="res://collision mansion/agatha/MansionThingsGodot/Door requirements/hammer.tscn" id="1_kd3y5"]
+[ext_resource type="Texture2D" uid="uid://g12s6kn47ask" path="res://Assets/items/Hammer/hammer.png" id="1_opw3l"]
+[ext_resource type="Script" uid="uid://bgnp710gtyq3r" path="res://ItemData.gd" id="2_opw3l"]
+
+[resource]
+script = ExtResource("2_opw3l")
+item_name = "hammer"
+icon = ExtResource("1_opw3l")
+mesh_scene = ExtResource("1_kd3y5")
+item_type = "destroy"
+target_use = "wall"
+metadata/_custom_type_script = "uid://bgnp710gtyq3r"
