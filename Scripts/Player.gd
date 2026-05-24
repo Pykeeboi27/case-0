@@ -1,7 +1,21 @@
 extends CharacterBody3D #physics
 @export var moveSpeed: float = 10.0
+@export var crouchSpeed: float = 5.0
 @export var jumpForce: float = 10.0
 @export var gravity: float = 30.0
+@export var maxStepHeight: float = 0.4
+
+var isCrouching: bool = false
+var _standHeight: float
+const _CROUCH_HEIGHT : float = 2
+const _CROUCH_CAM_Y  : float = 1.8
+
+# Cached references — avoids get_tree() searches every frame
+var _cachedEnemy : Node3D = null
+# Pre-allocated collision objects — avoids per-frame GC pressure in _handle_step_up
+var _stepDownCol : KinematicCollision3D = KinematicCollision3D.new()
+
+@onready var collisionShape : CollisionShape3D = $CollisionShape3D
 
 #health
 @export var max_health: float = 100.0
@@ -32,8 +46,8 @@ var _pause_menu: CanvasLayer
 
 # --- HEAD BOB ---
 @export var bobFrequency: float = 20.0
-@export var bobAmplitudeY: float = 0.12   # up/down
-@export var bobAmplitudeX: float = 0.08   # left/right
+@export var bobAmplitudeY: float = 0.2   # up/down
+@export var bobAmplitudeX: float = 0.15   # left/right
 
 var bobTime: float = 0.0
 var cameraDefaultPosition: Vector3
@@ -62,12 +76,15 @@ func _ready():
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 	
 	cameraDefaultPosition = camera.position
+	_standHeight = collisionShape.shape.height
 	Inventory.connect("slot_selected", Callable(self, "_on_slot_selected"))
 	_randomize_ambience_timer()
 
 	# Snap to the floor while descending stairs so the player doesn't briefly go airborne
 	# between steps (which caused the "bouncing" when going down)
 	floor_snap_length = 0.4
+	# Don't let a wall touch register as floor — prevents spurious is_on_floor() on walls.
+	floor_block_on_wall = true
 
 	current_health = max_health
 	healthBar.max_value = max_health
@@ -138,11 +155,14 @@ func _physics_process(delta):
 	#normalize the input so no faster movement diagonally
 	input = input.normalized()
 
+	_handle_crouch()
+
 	#get out forward and right directions
 	var forward = global_transform.basis.z
 	var right = global_transform.basis.x
-	velocity.z = (forward*input.y + right*input.x).z * moveSpeed
-	velocity.x = (forward*input.y + right*input.x).x * moveSpeed
+	var currentSpeed := crouchSpeed if isCrouching else moveSpeed
+	velocity.z = (forward*input.y + right*input.x).z * currentSpeed
+	velocity.x = (forward*input.y + right*input.x).x * currentSpeed
 	
 	  # footsteps
 	var isWalking = input.length() > 0 and is_on_floor()
@@ -163,30 +183,34 @@ func _physics_process(delta):
 	#apply gravity
 	velocity.y -= gravity * delta
 
+	# Capture intended direction BEFORE move_and_slide — the engine zeroes it out
+	# when blocked by a riser, so we must save it here or _handle_step_up sees nothing.
+	var h_before := Vector3(velocity.x, 0.0, velocity.z)
+
 	#move the player
 	move_and_slide()
 
-	# After sliding, check if a stair riser was hit and boost upward for next frame
-	_handle_step_up()
+	# After sliding, check if a climbable stair riser was hit and lift onto it
+	_handle_step_up(delta, h_before)
 
 	#jump
-	if Input.is_action_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not isCrouching:
 		velocity.y = jumpForce
 
 	# --- HEAD BOB ---
 	var isMoving = input.length() > 0 and is_on_floor()
+	var camBaseY := _CROUCH_CAM_Y if isCrouching else cameraDefaultPosition.y
+	var camBase  := Vector3(cameraDefaultPosition.x, camBaseY, cameraDefaultPosition.z)
 
 	if isMoving:
 		bobTime += delta * bobFrequency
-		
 		var bobY = sin(bobTime) * bobAmplitudeY
-		var bobX = cos(bobTime * 0.5) * bobAmplitudeX  # slower sway for realism
-		
-		camera.position.x = cameraDefaultPosition.x + bobX
-		camera.position.y = cameraDefaultPosition.y + bobY
+		var bobX = cos(bobTime * 0.5) * bobAmplitudeX
+		camera.position.x = camBase.x + bobX
+		camera.position.y = lerp(camera.position.y, camBase.y + bobY, delta * 10.0)
 	else:
 		bobTime = 0.0
-		camera.position = camera.position.lerp(cameraDefaultPosition, delta * 8.0)
+		camera.position = camera.position.lerp(camBase, delta * 8.0)
 	# ----------------
 
 	#picking up and dropping objects
@@ -211,20 +235,39 @@ func _physics_process(delta):
 			if Input.is_action_just_pressed("interact"):
 				target.interact(self)
 			
-func _handle_step_up() -> void:
-	# Only relevant when grounded and moving horizontally
-	if not is_on_floor():
+func _handle_step_up(delta: float, intended_h: Vector3) -> void:
+	# Lift the player onto a stair step. Uses the intended (pre-slide) horizontal
+	# direction so a riser-blocked move_and_slide doesn't zero out the probe vector.
+	if not is_on_floor() or intended_h.length_squared() < 0.01:
 		return
-	if Vector3(velocity.x, 0.0, velocity.z).length_squared() < 0.2:
-		return
-	# move_and_slide populates slide collisions — check if any hit a near-vertical
-	# surface (abs(normal.y) < 0.3 means the surface is closer to a wall than a slope).
-	# That is a stair riser. Apply an upward boost that carries into the next frame,
-	# lifting the capsule above the riser without any position teleport.
+
+	# Use slide collision data (still valid after move_and_slide) to confirm we hit
+	# a wall-like surface — i.e. a stair riser, not a slope.
+	var riser_hit := false
 	for i in get_slide_collision_count():
-		if abs(get_slide_collision(i).get_normal().y) < 0.3:
-			velocity.y = maxf(velocity.y, moveSpeed * 0.7)
-			return
+		if absf(get_slide_collision(i).get_normal().y) < 0.4:
+			riser_hit = true
+			break
+	if not riser_hit:
+		return
+
+	var motion := intended_h * delta
+
+	# At maxStepHeight above, is the way forward clear? Still blocked = real wall.
+	var up_xform := global_transform
+	up_xform.origin += Vector3.UP * maxStepHeight
+	if test_move(up_xform, motion):
+		return
+
+	# Forward is clear at step height. Probe down to land on the step surface.
+	var fwd_xform := up_xform
+	fwd_xform.origin += motion
+	if not test_move(fwd_xform, Vector3.DOWN * maxStepHeight, _stepDownCol):
+		return   # ledge — no step below
+
+	var rise := maxStepHeight - _stepDownCol.get_travel().length()
+	if rise > 0.001:
+		global_position.y += rise
 
 
 func window_activity():
@@ -281,11 +324,13 @@ func die() -> void:
 
 
 func _check_heartbeat() -> void:
-	var enemy = get_tree().get_first_node_in_group("enemy")
-	if enemy == null:
+	# Lazy-cache the enemy so we never do a tree search more than once.
+	if _cachedEnemy == null or not is_instance_valid(_cachedEnemy):
+		_cachedEnemy = get_tree().get_first_node_in_group("enemy")
+	if _cachedEnemy == null:
 		heartbeatPlayer.stop()
 		return
-	var dist = global_position.distance_to(enemy.global_position)
+	var dist = global_position.distance_to(_cachedEnemy.global_position)
 	if dist <= heartbeatRadius:
 		if not heartbeatPlayer.playing:
 			heartbeatPlayer.play()
@@ -307,3 +352,23 @@ func _play_random_ambience() -> void:
 
 func _randomize_ambience_timer() -> void:
 	ambienceTimer = randf_range(5.0, 20.0)
+
+func _handle_crouch() -> void:
+	# is_key_pressed is more reliable than input actions for modifier keys like Ctrl.
+	var want : bool = Input.is_key_pressed(KEY_CTRL)
+	var cap  : CapsuleShape3D = collisionShape.shape as CapsuleShape3D
+	if cap == null:
+		return
+	if want and not isCrouching:
+		isCrouching = true
+		cap.height = _CROUCH_HEIGHT
+	elif not want and isCrouching:
+		_try_stand(cap)
+
+func _try_stand(cap : CapsuleShape3D) -> void:
+	var up := global_transform
+	up.origin += Vector3.UP * ((_standHeight - _CROUCH_HEIGHT) * 0.15)
+	if test_move(up, Vector3.UP * 0.2):
+		return
+	isCrouching = false
+	cap.height = _standHeight

@@ -28,22 +28,9 @@ var _freeze_mat    : StandardMaterial3D
 var _attack_timer  : float = 0.0
 var _attack_landed : bool  = false
 
-# ── Stuck detection ───────────────────────────────────────────────────────────
-# Every _STUCK_INTERVAL seconds, check if vii moved less than _STUCK_MIN_MOVE.
-# If so, nudge it and pick a new target to break out of corners.
-var _stuck_timer    : float   = 0.0
-var _last_pos_check : Vector3 = Vector3.ZERO
-const _STUCK_INTERVAL : float = 2.0
-const _STUCK_MIN_MOVE : float = 0.4
-
-# ── Chase path throttle ───────────────────────────────────────────────────────
-# Only push a new target position to the nav agent every _PATH_INTERVAL seconds.
-# Updating every frame causes constant path recalculation and micro-jitter.
-var _path_timer : float = 0.0
+var _path_timer      : float = 0.0
 const _PATH_INTERVAL : float = 0.25
 
-# ── Roam idle ─────────────────────────────────────────────────────────────────
-# Brief pause at each roam waypoint before picking the next one.
 var _roam_idle_timer : float = 0.0
 const _ROAM_IDLE_MAX : float = 1.5
 
@@ -52,9 +39,12 @@ const _ROAM_IDLE_MAX : float = 1.5
 # ════════════════════════════════════════════════════════════════════════════
 
 func _ready() -> void:
-	roam_origin     = global_position
-	_last_pos_check = global_position
-	player = get_tree().get_first_node_in_group("player")
+	roam_origin = global_position
+	player      = get_tree().get_first_node_in_group("player")
+
+	# Register in the "enemy" group so the wand's freeze spell can find us
+	# (Wand.gd casts via get_nodes_in_group("enemy") -> enemy.freeze()).
+	add_to_group("enemy")
 
 	$AnimationTree.active = false
 	anim_player.animation_finished.connect(_on_animation_finished)
@@ -118,7 +108,6 @@ func _roam(delta: float) -> void:
 		_pick_roam_target()
 		return
 
-	_check_stuck(delta)
 	_move_toward_target(move_speed, delta)
 
 
@@ -146,7 +135,7 @@ func _pick_roam_target() -> void:
 func _check_player_distance() -> void:
 	if player == null:
 		return
-	if global_position.distance_to(player.global_position) <= detect_radius:
+	if global_position.distance_squared_to(player.global_position) <= detect_radius * detect_radius:
 		state = State.CHASING
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -158,13 +147,13 @@ func _chase(delta: float) -> void:
 		state = State.ROAMING
 		return
 
-	var dist := global_position.distance_to(player.global_position)
+	var dist_sq := global_position.distance_squared_to(player.global_position)
 
-	if dist <= attack_range:
+	if dist_sq <= attack_range * attack_range:
 		_start_attack()
 		return
 
-	if dist > detect_radius * 1.3:
+	if dist_sq > detect_radius * 1.3 * (detect_radius * 1.3):
 		state = State.ROAMING
 		_pick_roam_target()
 		return
@@ -175,34 +164,7 @@ func _chase(delta: float) -> void:
 		_path_timer = 0.0
 		nav_agent.target_position = player.global_position
 
-	_check_stuck(delta)
 	_move_toward_target(chase_speed, delta)
-
-# ════════════════════════════════════════════════════════════════════════════
-# Stuck detection
-# ════════════════════════════════════════════════════════════════════════════
-
-func _check_stuck(delta: float) -> void:
-	_stuck_timer += delta
-	if _stuck_timer < _STUCK_INTERVAL:
-		return
-	_stuck_timer = 0.0
-
-	var moved := global_position.distance_to(_last_pos_check)
-	_last_pos_check = global_position
-
-	if moved < _STUCK_MIN_MOVE:
-		_get_unstuck()
-
-
-func _get_unstuck() -> void:
-	# Random sideways nudge breaks vii free from corner collisions
-	var nudge := Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0)).normalized()
-	velocity  += nudge * chase_speed
-	# Force a new navigation path so vii doesn't walk straight back into the same corner
-	_pick_roam_target()
-	if state == State.CHASING and player:
-		nav_agent.target_position = player.global_position
 
 # ════════════════════════════════════════════════════════════════════════════
 # Shared movement
@@ -216,19 +178,10 @@ func _move_toward_target(speed: float, delta: float) -> void:
 		return
 
 	var next_pos := nav_agent.get_next_path_position()
-	var h_dir    := Vector3(next_pos.x - global_position.x, 0.0,
-	                        next_pos.z - global_position.z)
+	var h_dir := Vector3(next_pos.x - global_position.x, 0.0,
+						 next_pos.z - global_position.z).normalized()
 
-	# When the waypoint is almost directly below (vii is standing at the top of
-	# a descending stair), h_dir collapses to near-zero and vii freezes.
-	# Widen the threshold and use the current facing direction to keep moving.
-	if h_dir.length() < 0.6 and next_pos.y < global_position.y - 0.2:
-		var forward := -global_transform.basis.z
-		h_dir = Vector3(forward.x, 0.0, forward.z)
-
-	h_dir = h_dir.normalized()
-	if h_dir.length() < 0.01:
-		_play("Idle")
+	if h_dir.length_squared() < 0.01:
 		_apply_gravity(delta)
 		move_and_slide()
 		return
@@ -238,16 +191,6 @@ func _move_toward_target(speed: float, delta: float) -> void:
 	_apply_gravity(delta)
 	move_and_slide()
 
-	# Post-slide: if the path leads downward and a near-vertical surface was hit
-	# (the step riser is blocking vii's capsule), push velocity.y down hard so
-	# the floor_snap can grab the lower step on the next frame.
-	if next_pos.y < global_position.y - 0.15:
-		for i in get_slide_collision_count():
-			if abs(get_slide_collision(i).get_normal().y) < 0.35:
-				velocity.y = minf(velocity.y, -gravity * 0.4)
-				break
-
-	# Smooth Y-axis rotation — avoids instant snap and jitter against walls
 	var target_y := atan2(-h_dir.x, -h_dir.z)
 	rotation.y   = lerp_angle(rotation.y, target_y, delta * turn_speed)
 	_play("Walk")
@@ -297,7 +240,7 @@ func _attacking(delta: float) -> void:
 func _land_hit() -> void:
 	if player == null or not player.has_method("take_damage"):
 		return
-	if global_position.distance_to(player.global_position) <= attack_range:
+	if global_position.distance_squared_to(player.global_position) <= attack_range * attack_range:
 		player.take_damage(attack_damage)
 
 # ════════════════════════════════════════════════════════════════════════════

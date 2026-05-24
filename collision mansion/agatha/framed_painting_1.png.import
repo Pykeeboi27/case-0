@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw8ct0qesqfo5"
+uid="uid://grf4i77845cc"
 path.s3tc="res://.godot/imported/framed_painting_1.png-2ad921a768e6682f16eeae3d7b3d6a14.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "feb083f8146c34111f2df0cdc1ad9a5e"
 }
 
 [deps]

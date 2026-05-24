@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dian5eg6vsxcf" path="res://pentagram.glb" id="1_aamt4"]
 [ext_resource type="PackedScene" uid="uid://ewdgd2fqaex8" path="res://Death From The Back.fbx" id="2_8ti6q"]
 [ext_resource type="PackedScene" uid="uid://l0cyrg5nhx5o" path="res://skull_candle.glb" id="3_lf6e3"]
+[ext_resource type="Script" path="res://Scripts/Portal.gd" id="4_portal"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_aamt4"]
 radius = 7.3804574
@@ -769,7 +770,11 @@ _data = {
 [sub_resource type="BoxShape3D" id="BoxShape3D_lf6e3"]
 size = Vector3(2.0849743, 3.4776826, 2.5137954)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_portal"]
+radius = 4.0
+
 [node name="Node3D" type="Node3D" unique_id=185141345]
+script = ExtResource("4_portal")
 
 [node name="Pentagram" parent="." unique_id=660412752 instance=ExtResource("1_aamt4")]
 transform = Transform3D(0.265, 0, 0, 0, 0.005, 0, 0, 0, 0.25, -0.46571767, -1.1920929e-07, -0.33952546)
@@ -899,6 +904,36 @@ transform = Transform3D(13.878424, 6.6284914, -12.784855, 3.306239, 15.81465, 11
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Candle5/Sketchfab_model/94f6af769e7a4ec5a0bb79d22070a349_fbx/RootNode/polySurface1/polySurface1_lambert1_0/StaticBody3D" unique_id=513073595]
 transform = Transform3D(0.99999994, 1.660851e-09, 0, 3.5595455e-09, 1, 4.5521066e-08, -2.9802322e-08, 1.2071994e-08, 1, -0.0051982403, 0.031267643, -0.04607773)
 shape = SubResource("BoxShape3D_lf6e3")
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=200000001]
+
+[node name="InteractionShape" type="CollisionShape3D" parent="InteractionArea" unique_id=200000002]
+shape = SubResource("SphereShape3D_portal")
+
+[node name="GlowLight" type="OmniLight3D" parent="." unique_id=200000003]
+light_energy = 0.0
+omni_range = 6.0
+light_color = Color(0.6, 0.3, 1.0, 1)
+
+[node name="PortalCanvas" type="CanvasLayer" parent="." unique_id=200000004]
+
+[node name="PromptLabel" type="Label" parent="PortalCanvas" unique_id=200000005]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.85
+anchor_bottom = 0.85
+offset_left = -150.0
+offset_right = 150.0
+offset_top = -20.0
+offset_bottom = 20.0
+horizontal_alignment = 1
+text = "[ E ]  Examine Portal"
+
+[node name="FadeRect" type="ColorRect" parent="PortalCanvas" unique_id=200000006]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0)
+mouse_filter = 2
 
 [editable path="Pentagram"]
 [editable path="GirlDeath"]

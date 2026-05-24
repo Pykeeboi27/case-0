@@ -17,7 +17,9 @@
       "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\" -Recurse -Filter \"*.gd\")",
       "Bash(Select-Object -First 20)",
       "Bash(xargs grep -l \"ColorRect\\\\|RichTextLabel\\\\|Tween\\\\|fade\\\\|transition\\\\|fade_in\\\\|fade_out\")",
-      "Bash(dir C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\\\\Scenes *)"
+      "Bash(dir C:\\\\Users\\\\jiroh\\\\OneDrive\\\\Desktop\\\\Game Dev\\\\case-0\\\\Scenes *)",
+      "Bash(grep -E \"\\\\.\\(gd|tres\\)$\")",
+      "PowerShell(Get-Command *)"
     ]
   }
 }

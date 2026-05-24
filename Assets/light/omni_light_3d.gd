@@ -25,6 +25,8 @@ func _ready():
 	light_energy = base_energy
 
 func _process(delta):
+	if Engine.is_editor_hint():
+		return
 	match flicker_type:
 		FlickerType.BULB:
 			_process_bulb_flicker(delta)
@@ -32,24 +34,24 @@ func _process(delta):
 			pass
 		FlickerType.PULSE:
 			pass
-	
+
 func _process_bulb_flicker(delta):
 	time_accumulator += delta * flicker_speed
-	
+
 	if time_accumulator >= bulb_check_interval:
 		time_accumulator = 0.0
-		
 		if randf() < bulb_flicker_chance:
-			
-			var flicker_amount= randf_range(0.0, bulb_intensity_range)
+			var flicker_amount := randf_range(0.0, bulb_intensity_range)
 			target_energy = base_energy - (base_energy * flicker_amount)
 		else:
 			target_energy = base_energy
-		
-	if bulb_snap:
-		current_energy = target_energy
-	else:
-		current_energy = lerp(current_energy, target_energy, delta * bulb_smooth_speed)
-	
-	light_energy = current_energy	
+
+	var new_energy : float = target_energy if bulb_snap \
+		else lerpf(current_energy, target_energy, delta * bulb_smooth_speed)
+
+	# Only write to the render property when the value actually changed —
+	# light_energy is an expensive setter that dirties the render pipeline.
+	if absf(new_energy - current_energy) > 0.001:
+		current_energy = new_energy
+		light_energy   = current_energy
 		

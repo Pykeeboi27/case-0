@@ -7,7 +7,12 @@
 script = ExtResource("1_ending")
 
 ; ─── Audio ───────────────────────────────────────────────────────────────────
+; Narration playback (dialogue lines)
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+
+; Separate player for intro music — volume controlled by code for the fade-in
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -60.0
 
 ; ─── UI Layer ─────────────────────────────────────────────────────────────────
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -66,10 +71,49 @@ text = "CASE NO. 0 — END"
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_font_sizes/font_size = 52
-theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_color = Color(0.72, 0.08, 0.08, 1)
 visible = false
 
-; Full-screen black overlay for fading — drawn on top of dialogue and title card
+; Subtitle — appears below the title after it finishes typing in
+[node name="SubtitleCard" type="Label" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.57
+anchor_bottom = 0.57
+offset_left = -300.0
+offset_right = 300.0
+offset_top = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+text = "but they should never be forgotten."
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.42, 0.32, 0.32, 1)
+modulate = Color(1, 1, 1, 0)
+
+; ─── End-screen buttons — centered below the title card, invisible at start ───
+[node name="ButtonContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.62
+anchor_bottom = 0.62
+offset_left = -120.0
+offset_right = 120.0
+offset_top = 0.0
+offset_bottom = 0.0
+alignment = 1
+modulate = Color(1, 1, 1, 0)
+theme_override_constants/separation = 12
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/ButtonContainer"]
+custom_minimum_size = Vector2(240, 40)
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer/ButtonContainer"]
+custom_minimum_size = Vector2(240, 40)
+text = "Quit"
+
+; Full-screen black overlay for fading — must stay LAST so it renders on top
 ; Note: TitleCard is revealed by hiding this node (not by changing z-order)
 [node name="FadeOverlay" type="ColorRect" parent="CanvasLayer"]
 anchors_preset = 15

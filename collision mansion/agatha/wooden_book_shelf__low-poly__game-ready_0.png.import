@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cthedrnrgfxu5"
+uid="uid://bvk236nmi4ygd"
 path.s3tc="res://.godot/imported/wooden_book_shelf__low-poly__game-ready_0.png-fe09319ffbb80148d70eb5eeb562582a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "62dabf9c34050badc8329347612bfb03"
 }
 
 [deps]

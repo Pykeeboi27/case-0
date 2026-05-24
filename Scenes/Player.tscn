@@ -16,10 +16,39 @@
 height = 2.760376
 
 [sub_resource type="StyleBoxFlat" id="hb_bg"]
-bg_color = Color(0.08, 0.08, 0.08, 0.7)
+bg_color = Color(0.06, 0.03, 0.03, 0.88)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.07, 0.07, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="hb_fill"]
-bg_color = Color(0.75, 0.1, 0.1, 1)
+bg_color = Color(0.78, 0.07, 0.07, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="interact_bg"]
+bg_color = Color(0.04, 0.03, 0.03, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.1, 0.1, 0.55)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
 
 [sub_resource type="Animation" id="Animation_ksbbd"]
 length = 0.001
@@ -107,20 +136,34 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -65.5
-offset_top = -20.0
-offset_right = 65.5
-offset_bottom = 20.0
+offset_left = -110.0
+offset_top = 38.0
+offset_right = 110.0
+offset_bottom = 74.0
+alignment = 1
 
 [node name="InteractLabel" type="Label" parent="CanvasLayer/InteractContainer" unique_id=651488417]
 layout_mode = 2
-text = "Press \"E\" To Interact"
+text = "[ E ]  Interact"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.9, 0.84, 0.78, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("interact_bg")
+
+[node name="HPLabel" type="Label" parent="CanvasLayer" unique_id=112233001]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 80.0
+offset_bottom = 42.0
+text = "HP"
+theme_override_colors/font_color = Color(0.72, 0.18, 0.18, 0.9)
+theme_override_font_sizes/font_size = 12
 
 [node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1705960123]
 offset_left = 24.0
-offset_top = 24.0
-offset_right = 274.0
-offset_bottom = 50.0
+offset_top = 44.0
+offset_right = 224.0
+offset_bottom = 78.0
 theme_override_styles/background = SubResource("hb_bg")
 theme_override_styles/fill = SubResource("hb_fill")
 value = 100.0
