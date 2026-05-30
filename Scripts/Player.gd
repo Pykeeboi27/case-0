@@ -3,7 +3,7 @@ extends CharacterBody3D #physics
 @export var crouchSpeed: float = 5.0
 @export var jumpForce: float = 10.0
 @export var gravity: float = 30.0
-@export var maxStepHeight: float = 0.4
+@export var maxStepHeight: float = 0.55
 
 var isCrouching: bool = false
 var _standHeight: float
@@ -85,6 +85,8 @@ func _ready():
 	floor_snap_length = 0.4
 	# Don't let a wall touch register as floor — prevents spurious is_on_floor() on walls.
 	floor_block_on_wall = true
+	# Allow walking up steeper surfaces (matches Vii's setting)
+	floor_max_angle = deg_to_rad(50.0)
 
 	current_health = max_health
 	healthBar.max_value = max_health
@@ -243,15 +245,18 @@ func _handle_step_up(delta: float, intended_h: Vector3) -> void:
 
 	# Use slide collision data (still valid after move_and_slide) to confirm we hit
 	# a wall-like surface — i.e. a stair riser, not a slope.
+	# Threshold 0.7 (~45°) catches corner contacts at the tread/riser junction where
+	# the capsule reports normals partway between horizontal and vertical.
 	var riser_hit := false
 	for i in get_slide_collision_count():
-		if absf(get_slide_collision(i).get_normal().y) < 0.4:
+		if absf(get_slide_collision(i).get_normal().y) < 0.7:
 			riser_hit = true
 			break
 	if not riser_hit:
 		return
 
-	var motion := intended_h * delta
+	# Fixed probe distance so low-speed movement doesn't shrink the probe to nothing.
+	var motion := intended_h.normalized() * 0.25
 
 	# At maxStepHeight above, is the way forward clear? Still blocked = real wall.
 	var up_xform := global_transform

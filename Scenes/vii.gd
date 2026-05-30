@@ -31,6 +31,10 @@ var _attack_landed : bool  = false
 var _path_timer      : float = 0.0
 const _PATH_INTERVAL : float = 0.25
 
+@export var step_height : float = 0.55
+var _step_col    : KinematicCollision3D = KinematicCollision3D.new()
+var _last_h_dir  : Vector3 = Vector3.ZERO   # stall-recovery: last non-zero horizontal dir
+
 var _roam_idle_timer : float = 0.0
 const _ROAM_IDLE_MAX : float = 1.5
 
@@ -54,7 +58,7 @@ func _ready() -> void:
 	_meshes = find_children("*", "MeshInstance3D", true, false)
 
 	# Stair settings — larger snap length helps vii stay grounded while descending
-	floor_snap_length = 1.0
+	floor_snap_length = 1.5
 	floor_max_angle   = deg_to_rad(50.0)
 
 	# Nav agent tuning — more forgiving waypoint arrival radii reduce over-correction
@@ -175,32 +179,100 @@ func _move_toward_target(speed: float, delta: float) -> void:
 		_play("Idle")
 		_apply_gravity(delta)
 		move_and_slide()
+		_last_h_dir = Vector3.ZERO
 		return
 
-	var next_pos := nav_agent.get_next_path_position()
+	var next_pos    := nav_agent.get_next_path_position()
+	# True when the next waypoint is below us — we're on a descending path.
+	var descending  := next_pos.y < global_position.y - 0.05
+	var was_on_floor := is_on_floor()
+
 	var h_dir := Vector3(next_pos.x - global_position.x, 0.0,
 						 next_pos.z - global_position.z).normalized()
 
 	if h_dir.length_squared() < 0.01:
-		_apply_gravity(delta)
-		move_and_slide()
-		return
+		# Waypoint is nearly directly above/below (common at stair lips where the
+		# nav path drops vertically). Reuse the last valid direction to keep
+		# momentum through the step instead of stalling with zero velocity.
+		if _last_h_dir.length_squared() > 0.01:
+			h_dir = _last_h_dir
+		else:
+			_apply_gravity(delta)
+			move_and_slide()
+			return
+
+	_last_h_dir = h_dir
 
 	velocity.x = h_dir.x * speed
 	velocity.z = h_dir.z * speed
 	_apply_gravity(delta)
 	move_and_slide()
 
+	# Only climb step-ups when actually ascending. On descent the step-up
+	# function would shove Vii upward at every riser face, creating the
+	# jitter/catch that prevents him from going downstairs.
+	if descending:
+		_handle_step_down(h_dir, was_on_floor)
+	else:
+		_handle_step_up(h_dir)
+
 	var target_y := atan2(-h_dir.x, -h_dir.z)
 	rotation.y   = lerp_angle(rotation.y, target_y, delta * turn_speed)
 	_play("Walk")
+
+
+func _handle_step_up(h_dir: Vector3) -> void:
+	if not is_on_floor() or h_dir.length_squared() < 0.01:
+		return
+
+	var riser_hit := false
+	for i in get_slide_collision_count():
+		if absf(get_slide_collision(i).get_normal().y) < 0.7:
+			riser_hit = true
+			break
+	if not riser_hit:
+		return
+
+	var motion := h_dir.normalized() * 0.25
+
+	var up_xform := global_transform
+	up_xform.origin += Vector3.UP * step_height
+	if test_move(up_xform, motion):
+		return
+
+	var fwd_xform := up_xform
+	fwd_xform.origin += motion
+	if not test_move(fwd_xform, Vector3.DOWN * step_height, _step_col):
+		return
+
+	var rise := step_height - _step_col.get_travel().length()
+	if rise > 0.001:
+		global_position.y += rise
+
+
+func _handle_step_down(h_dir: Vector3, was_on_floor: bool) -> void:
+	# When descending, the capsule can briefly lose floor contact at the lip of a
+	# step before floor_snap re-engages. Probe down and commit to the lower tread
+	# so Vii doesn't teeter or get stuck at the edge.
+	if not was_on_floor or h_dir.length_squared() < 0.01:
+		return
+	if is_on_floor():
+		return  # floor_snap kept contact — nothing to do
+
+	# Look for a surface within step_height below current position.
+	if not test_move(global_transform, Vector3.DOWN * step_height, _step_col):
+		return  # nothing in range — genuine ledge, let gravity take over
+
+	var drop := _step_col.get_travel().length()
+	if drop > 0.001:
+		global_position.y -= drop
 
 
 func _apply_gravity(delta: float) -> void:
 	if is_on_floor():
 		# Keep a small downward value so floor_snap_length stays active.
 		# velocity.y = 0 would disengage snapping and cause vii to float off stair edges.
-		velocity.y = -3.0
+		velocity.y = -4.0
 	else:
 		velocity.y -= gravity * delta
 
