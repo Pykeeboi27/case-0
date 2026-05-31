@@ -9,12 +9,8 @@ var _lastBattery : float = -1.0
 @onready var batteryicon : ProgressBar = $Battery
 @onready var spotLight   : SpotLight3D = $SpotLight3D
 
-func _ready():
-	if not is_equipped:
-		batteryicon.hide()
-
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("flashlight") and is_equipped:
+	if Input.is_action_just_pressed("flashlight"):
 		if batteryicon.value > 0 or flashlight_on:
 			flashlight_on = !flashlight_on
 			spotLight.light_energy = 16 if flashlight_on else 0

@@ -114,8 +114,6 @@ func _input(event):
 		Inventory.select_slot(2)
 	elif event.is_action_pressed("slot_4"):
 		Inventory.select_slot(3)
-	elif event.is_action_pressed("slot_5"):
-		Inventory.select_slot(4)
 	
 
 func _process(delta):
@@ -356,7 +354,7 @@ func _play_random_ambience() -> void:
 	ambiencePlayer.play()
 
 func _randomize_ambience_timer() -> void:
-	ambienceTimer = randf_range(5.0, 20.0)
+	ambienceTimer = randf_range(20.0, 30.0)
 
 func _handle_crouch() -> void:
 	# is_key_pressed is more reliable than input actions for modifier keys like Ctrl.

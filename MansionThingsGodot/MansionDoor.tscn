@@ -195,7 +195,7 @@ _data = {
 &"door_open": SubResource("Animation_wgbu6")
 }
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=1395263712]
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1395263712 groups=["door"]]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 script = ExtResource("1_optf5")
 
@@ -255,5 +255,11 @@ grow_vertical = 2
 layout_mode = 2
 
 [node name="Timer" type="Timer" parent="." unique_id=1858999299]
+
+[node name="NavigationLink3D" type="NavigationLink3D" parent="." unique_id=2130904826]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 0.9999998, -0.27490842, -1.8122774, -0.047813058)
+start_position = Vector3(-0.567, 0, 1.533)
+end_position = Vector3(-0.024, 0, -1.127)
+enter_cost = 1.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+var item_target_use = "none"
+var interact = false
+
 # ── Exports ──────────────────────────────────────────────────────────────────
 @export var move_speed    : float = 3.5
 @export var chase_speed   : float = 5.5
@@ -62,9 +65,10 @@ func _ready() -> void:
 	floor_max_angle   = deg_to_rad(50.0)
 
 	# Nav agent tuning — more forgiving waypoint arrival radii reduce over-correction
-	nav_agent.path_desired_distance   = 0.8
-	nav_agent.target_desired_distance = 1.2
-	nav_agent.path_max_distance       = 5.0
+	nav_agent.path_desired_distance   = 0.5
+	nav_agent.target_desired_distance = 1.1
+	nav_agent.path_max_distance       = 5
+	
 
 	while NavigationServer3D.map_get_iteration_id(nav_agent.get_navigation_map()) == 0:
 		await get_tree().physics_frame
@@ -78,6 +82,19 @@ func _physics_process(delta: float) -> void:
 		State.STUNNED:   _stunned(delta)
 		State.ATTACKING: _attacking(delta)
 		State.DEAD:      pass
+	
+	var interaction = $Head/RayCast3D
+	if interaction.is_colliding():
+		var object = interaction.get_collider()
+		if !interact:
+			if object.is_in_group("door"):
+				object.interact(self)
+				interact = true
+				var t = get_tree().create_timer(2)
+				await t.timeout
+				interact = false
+			
+		
 
 # ════════════════════════════════════════════════════════════════════════════
 # Animation
@@ -269,12 +286,11 @@ func _handle_step_down(h_dir: Vector3, was_on_floor: bool) -> void:
 
 
 func _apply_gravity(delta: float) -> void:
-	if is_on_floor():
-		# Keep a small downward value so floor_snap_length stays active.
-		# velocity.y = 0 would disengage snapping and cause vii to float off stair edges.
-		velocity.y = -4.0
-	else:
+	if not is_on_floor():
 		velocity.y -= gravity * delta
+	else:
+		if velocity.y < 0:
+			velocity.y = -2.0
 
 # ════════════════════════════════════════════════════════════════════════════
 # Attacking
@@ -378,3 +394,4 @@ func die() -> void:
 	velocity = Vector3.ZERO
 	move_and_slide()
 	_play("Death")
+	

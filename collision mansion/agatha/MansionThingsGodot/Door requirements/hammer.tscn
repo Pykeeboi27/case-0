@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bepmmhhwy1fd"]
 
 [ext_resource type="Texture2D" uid="uid://r2i67ludici8" path="res://MansionThingsGodot/Door requirements/hammer.png" id="2_46gwh"]
-[ext_resource type="ArrayMesh" uid="uid://cixalyiifadi" path="res://MansionThingsGodot/Door requirements/Hammer.obj" id="2_peexl"]
+[ext_resource type="ArrayMesh" uid="uid://cixalyiifadi" path="res://collision mansion/agatha/MansionThingsGodot/Door requirements/Hammer.obj" id="2_peexl"]
 [ext_resource type="Script" uid="uid://bdskelnw2artt" path="res://collision mansion/agatha/MansionThingsGodot/Door requirements/hammer.gd" id="3_ix6q0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46gwh"]
@@ -11,7 +11,7 @@ albedo_texture = ExtResource("2_46gwh")
 points = PackedVector3Array(-1.0150342, -0.70019394, -7.488224, 3.6689904, 0.77834946, -4.2825255, 0.95641315, 0.5318612, 8.287024, -3.4805682, 1.0250307, -6.9940896, -1.0150342, -0.4537057, 8.287024, 3.6689904, -0.70019394, -4.2825255, -3.4805682, -0.9468752, -6.0089083, -1.0150342, 0.5318612, 8.287024, 0.95641315, -0.4537057, 8.287024, 2.9292603, 0.77834946, -6.0089083, 1.2034564, -0.70019394, -7.488224, -3.4805682, 1.0250307, -6.0089083, -3.4805682, -0.9468752, -6.9940896, 2.682217, -0.70019394, -6.501499, -3.4805682, 0.5318612, -5.514774, -2.2474513, -0.9468752, -6.2544317, 1.1189803, 0.4943326, -6.8875313, -2.740838, 1.0250307, -6.2544317, 3.6689904, -0.70019394, -4.7766604, -3.4805682, -0.4537057, -5.514774, 3.6689904, 0.77834946, -4.7766604, -2.9871814, 1.0250307, -6.9940896, -3.322916, -0.43197337, -7.1403704, -2.4937947, -0.9468752, -6.9940896, 2.1895301, -0.70019394, -6.9940896, 3.1756036, 0.77834946, -5.7618413, 3.1756036, -0.70019394, -5.7618413, -3.3078384, 0.5080504, -7.107102, -2.4937947, -0.9468752, -6.0089083, -2.2474513, -0.9468752, -6.748566, -2.740838, 1.0250307, -6.748566, -2.9871814, 1.0250307, -6.0089083)
 
 [node name="hammer" type="MeshInstance3D" unique_id=1049499209]
-transform = Transform3D(0.03726505, 0, 0, 0, 0.049999993, 0, 0, 0, 0.02760321, 0, 0, 0)
+transform = Transform3D(0.028757846, 0, 0, 0, 0.049999993, 0, 0, 0, 0.021007378, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_46gwh")
 mesh = ExtResource("2_peexl")
 script = ExtResource("3_ix6q0")

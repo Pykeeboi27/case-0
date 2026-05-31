@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://dxme0u61p5e3m"]
 
-[ext_resource type="Texture2D" uid="uid://7rcesufo5d02" path="res://rockky.png" id="1_wetts"]
-[ext_resource type="PackedScene" uid="uid://d36g8s4irjdim" path="res://road.tscn" id="2_00014"]
-[ext_resource type="PackedScene" uid="uid://bpkpec5xh81kb" path="res://tree.tscn" id="3_g4tgr"]
-[ext_resource type="PackedScene" uid="uid://tgbmumbtmy3b" path="res://bush_3d_scan.glb" id="5_g4tgr"]
-[ext_resource type="PackedScene" uid="uid://dqmpe8jc6squa" path="res://fontain.tscn" id="6_dm4p5"]
-[ext_resource type="PackedScene" uid="uid://dg0undyjxiakp" path="res://wallb.tscn" id="7_pk5nr"]
-[ext_resource type="Texture2D" uid="uid://bafd36hlvd8ss" path="res://stone_floor_0.jpg" id="7_poig3"]
+[ext_resource type="Texture2D" uid="uid://7rcesufo5d02" path="res://jinu/rockky.png" id="1_wetts"]
+[ext_resource type="PackedScene" uid="uid://d36g8s4irjdim" path="res://jinu/road.tscn" id="2_00014"]
+[ext_resource type="PackedScene" uid="uid://bpkpec5xh81kb" path="res://jinu/tree.tscn" id="3_g4tgr"]
+[ext_resource type="PackedScene" uid="uid://tgbmumbtmy3b" path="res://jinu/bush_3d_scan.glb" id="5_g4tgr"]
+[ext_resource type="PackedScene" uid="uid://dqmpe8jc6squa" path="res://jinu/fontain.tscn" id="6_dm4p5"]
+[ext_resource type="PackedScene" uid="uid://dg0undyjxiakp" path="res://jinu/wallb.tscn" id="7_pk5nr"]
+[ext_resource type="Texture2D" uid="uid://bafd36hlvd8ss" path="res://jinu/stone_floor_0.jpg" id="7_poig3"]
+[ext_resource type="PackedScene" uid="uid://rqi023gonp8f" path="res://Assets/Car/fairheaven_lt_80_cop_cruiser_-_low_poly_model.glb" id="8_s07lu"]
+[ext_resource type="PackedScene" uid="uid://k4bedlxnge5b" path="res://Assets/Car/graffiti_van_template.glb" id="9_pbsye"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dm4p5"]
 albedo_texture = ExtResource("1_wetts")
@@ -22,6 +24,12 @@ albedo_texture = ExtResource("7_poig3")
 uv1_scale = Vector3(-13.895, -13.895, -13.895)
 
 [sub_resource type="BoxMesh" id="BoxMesh_oqxhg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbsye"]
+size = Vector3(4.8139915, 3.3114014, 1.963028)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3arht"]
+size = Vector3(191.8855, 92.23526, 69.35852)
 
 [node name="environment" type="Node3D" unique_id=1397791547]
 
@@ -418,3 +426,22 @@ mesh = SubResource("BoxMesh_oqxhg")
 transform = Transform3D(3.1629832, 0, 0, 0, 1, 0, 0, 0, 2.6355329, 5.340786, 0.08880234, 1.631485)
 material_override = SubResource("StandardMaterial3D_2eiut")
 mesh = SubResource("BoxMesh_oqxhg")
+
+[node name="Sketchfab_Scene27" parent="." unique_id=1844376980 instance=ExtResource("8_s07lu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.153655, 0.58691543, -10.238695)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene27" unique_id=1400196379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.3667507)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene27/StaticBody3D" unique_id=1009028818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17300987, 1.1557007, 0.383461)
+shape = SubResource("BoxShape3D_pbsye")
+
+[node name="Sketchfab_Scene28" parent="." unique_id=591549596 instance=ExtResource("9_pbsye")]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 9.3278, 0.6260376, 14.073048)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene28" unique_id=260026205]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_Scene28/StaticBody3D" unique_id=77465436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.593628, 48.01625, -0.40005493)
+shape = SubResource("BoxShape3D_3arht")

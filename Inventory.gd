@@ -15,7 +15,6 @@ func _ready():
 	hotbar.resize(HOTBAR_SIZE)
 	
 	default_items = [
-		preload("res://Assets/items/flashlight.tres"),
 	]
 	for i in range(min(default_items.size(), HOTBAR_SIZE)):
 		hotbar[i] = default_items[i]
@@ -38,5 +37,5 @@ func select_slot(index):
 	emit_signal("slot_selected", selected_slot)
 
 func _inventory_restart():
-	for i in range(1,HOTBAR_SIZE):
+	for i in range(HOTBAR_SIZE):
 		hotbar[i] = null
