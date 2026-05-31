@@ -1,10 +1,10 @@
 NavigationLink3D
+NavigationObstacle3D
 RayCast3D
 Node3D
 CollisionShape3D
 Area3D
 StaticBody3D
-NavigationObstacle3D
 Timer
 NavigationRegion3D
 AnimationPlayer

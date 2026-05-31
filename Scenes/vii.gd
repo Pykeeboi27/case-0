@@ -182,7 +182,7 @@ func _chase(delta: float) -> void:
 	# Throttle nav target updates — recalculating every frame thrashes the path
 	_path_timer += delta
 	if _path_timer >= _PATH_INTERVAL:
-		_path_timer = 0.0
+		_path_timer = 0
 		nav_agent.target_position = player.global_position
 
 	_move_toward_target(chase_speed, delta)

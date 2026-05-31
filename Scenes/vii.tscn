@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ctm2oy0oubfp2" path="res://MansionThingsGodot/Character model/vii/killer_whiteclown_normal.png" id="6_w2smq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3yha"]
-radius = 0.2
+radius = 0.15
 height = 2.1723633
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vn37l"]
@@ -3393,6 +3393,7 @@ shape = SubResource("CapsuleShape3D_a3yha")
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2144760920]
 path_desired_distance = 1.2
 target_desired_distance = 1.2
+avoidance_enabled = true
 radius = 1.0
 neighbor_distance = 3.0
 use_3d_avoidance = true

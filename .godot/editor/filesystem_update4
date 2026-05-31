@@ -1,17 +1,6 @@
 res://Scenes/Test Platform.tscn
-res://collision mansion/agatha/main.tscn
-res://Scripts/Player.gd
+res://MansionThingsGodot/MansionDoor.tscn
 res://Scenes/vii.gd
 res://Scenes/vii.tscn
-res://Scenes/Flashlight.tscn
-res://Scripts/Flashlight.gd
-res://Scenes/Player.tscn
-res://MansionThingsGodot/Door requirements/hammer.tscn
-res://collision mansion/agatha/MansionThingsGodot/Door requirements/hammer.tscn
-res://jinu/environment.tscn
-res://jinu/tree.tscn
-res://Inventory.gd
-res://Scenes/Wand.tscn
-res://MansionThingsGodot/MansionDoor.tscn
-res://Scripts/door.gd
-res://MansionThingsGodot/area_3d.gd
+res://Assets/window/window.tscn
+res://collision mansion/agatha/main.tscn

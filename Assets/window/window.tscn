@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d4ltlkobgfwyh"]
+
+[ext_resource type="PackedScene" uid="uid://byaoe61ho0uy6" path="res://collision mansion/agatha/window.glb" id="1_jkd1u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_546eh"]
+size = Vector3(1.731474, 3.728065, 0.765634)
+
+[node name="Sketchfab_Scene" unique_id=651398702 instance=ExtResource("1_jkd1u")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_model/Collada visual scene group/Plan/defaultMaterial" parent_id_path=PackedInt32Array(5069807) index="0" unique_id=468395848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.018898487, -0.250909)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sketchfab_model/Collada visual scene group/Plan/defaultMaterial/StaticBody3D" index="0" unique_id=776840788]
+shape = SubResource("BoxShape3D_546eh")

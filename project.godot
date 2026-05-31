@@ -114,6 +114,7 @@ cast_spell={
 [navigation]
 
 3d/default_cell_size=0.1
+3d/default_link_connection_radius=0.09999999999999999
 
 [physics]
 
