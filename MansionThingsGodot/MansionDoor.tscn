@@ -136,6 +136,58 @@ tracks/3/keys = {
 "values": [Vector3(0, 1.5743045, 0), Vector3(0, 1.2594435, 0), Vector3(0, 0.94458264, 0), Vector3(0, 0.62972176, 0), Vector3(0, 0.31486085, 0), Vector3(0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_optf5"]
+resource_name = "door_close_opposite"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.82452995, 0, -0.82629716), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CollisionShape3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.825, 0, -0.825), Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CollisionShape3D:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.5707964, 0), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_wgbu6"]
 resource_name = "door_open"
 length = 0.5
@@ -188,11 +240,65 @@ tracks/3/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0, 0.3148609, 0), Vector3(0, 0.62972176, 0), Vector3(0, 0.94458276, 0), Vector3(0, 1.2594436, 0), Vector3(0, 1.5743045, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_i4jmj"]
+resource_name = "door_open_opposite"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.82452995, 0, -0.82629716)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.46666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../CollisionShape3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.825, 0, -0.825)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CollisionShape3D:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.5707964, 0)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p6m50"]
 _data = {
 &"RESET": SubResource("Animation_87v3w"),
 &"door_close": SubResource("Animation_ktatf"),
-&"door_open": SubResource("Animation_wgbu6")
+&"door_close_opposite": SubResource("Animation_optf5"),
+&"door_open": SubResource("Animation_wgbu6"),
+&"door_open_opposite": SubResource("Animation_i4jmj")
 }
 
 [node name="StaticBody3D" type="StaticBody3D" unique_id=1395263712 groups=["door"]]
@@ -219,7 +325,7 @@ transform = Transform3D(0.99999833, 0, 0, 0, 1, 0, 0, 0, 0.99999833, 0, 0, 0)
 shape = SubResource("BoxShape3D_wsqxx")
 
 [node name="Door" type="MeshInstance3D" parent="." unique_id=122370945]
-transform = Transform3D(1.949986, 0, 0, 0, 4.001147, 0, 0, 0, 0.31695804, 0, 0, 0)
+transform = Transform3D(1.9499855, 0, 0, 0, 4.001147, 0, 0, 0, 0.31695792, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_0owlt")
 mesh = SubResource("BoxMesh_wsqxx")
 
@@ -257,8 +363,7 @@ layout_mode = 2
 [node name="Timer" type="Timer" parent="." unique_id=1858999299]
 
 [node name="NavigationLink3D" type="NavigationLink3D" parent="." unique_id=1979524588]
-transform = Transform3D(0.09999998, 0, 0, 0, 0.1, 0, 0, 0, 0.09999998, -0.5642765, -2.034103, 0.32965457)
-start_position = Vector3(0.274, 0, 13)
-end_position = Vector3(0, 0, -7)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 1.0135909)
+end_position = Vector3(0, 0, -2)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
